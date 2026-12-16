@@ -3,63 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Converta arquivos ICS (agenda) e MBOX (e-mail) para CSV ou JSON direto no navegador.">
-    <title>Galatic Conversor</title>
-    <link rel="icon" href="image/galatic_conversor.ico">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <link rel="stylesheet" type="text/css" href="style/stars.css">
-    <link rel="stylesheet" type="text/css" href="style/style.css">
+    <meta name="description" content="Galactic Conversor: converta imagens, PDFs, planilhas, áudio, contatos, e-mails e agendas direto no navegador. Grátis e sem cadastro.">
+    <meta name="theme-color" content="#070812">
+    <title>Galactic Conversor</title>
+    <link rel="icon" href="image/galactic_conversor.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="style/stars.css">
+    <link rel="stylesheet" href="style/style.css">
 </head>
 <body>
-    <!-- Stars Background -->
-    <section class="animated-background">
-      <div id="stars1"></div>
-      <div id="stars2"></div>
-      <div id="stars3"></div>
-    </section>
-
-    <!-- Profile -->
-    <a id="profilePicture" href="#popup" title="Como usar">
-      <img src="image/galatic_conversor.png" alt="Galatic Conversor">
-    </a>
-    <div id="userName">
-      Galatic Conversor
+    <!-- Fundo de estrelas -->
+    <div class="ceu" aria-hidden="true">
+        <div id="stars1"></div>
+        <div id="stars2"></div>
+        <div id="stars3"></div>
     </div>
+    <div class="nebulosa" aria-hidden="true"></div>
 
-    <!-- Formulário -->
-    <form class="section" id="formulario">
-        <label for="origem">Arquivo de origem:</label>
-        <select id="origem" class="form-select">
-            <option value="MBOX">MBOX (e-mails)</option>
-            <option value="ICS">ICS (agenda)</option>
-        </select>
+    <header class="topo">
+        <a class="marca" href="#" aria-label="Galactic Conversor, início">
+            <img src="image/galactic_conversor.png" alt="" width="36" height="36">
+            <span>Galactic Conversor</span>
+        </a>
+        <nav class="topo-links">
+            <a href="#como-funciona">Como funciona</a>
+            <a href="https://github.com/offryan/Galactic-Conversor" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+    </header>
 
-        <label for="destino">Converter para:</label>
-        <select id="destino" class="form-select">
-            <option value="CSV">CSV</option>
-            <option value="JSON">JSON</option>
-        </select>
+    <main>
+        <section class="hero">
+            <p class="selo"><span id="total">Dezenas de</span> conversões · grátis · sem cadastro</p>
+            <h1>Converta qualquer arquivo, <span class="brilho">à velocidade da luz</span></h1>
+            <p class="sub">Imagens, PDFs, planilhas, áudio, contatos, e-mails e agendas. Quase tudo roda no seu navegador: o arquivo não sai do seu computador.</p>
 
-        <label for="arquivo" class="visually-hidden">Arquivo</label>
-        <input class="form-control" type="file" id="arquivo" accept=".mbox">
-        <button type="submit" class="btn btn-outline-success" id="converter">Converter</button>
-        <div id="status" role="status" aria-live="polite"></div>
-    </form>
+            <div class="busca">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <label for="busca" class="so-leitor">Buscar conversão</label>
+                <input id="busca" type="search" placeholder="Ex.: png para jpg, pdf, mp3" autocomplete="off">
+                <kbd aria-hidden="true">/</kbd>
+            </div>
+        </section>
 
-    <!-- Popup "Como usar" (aberto ao clicar na logo) -->
-    <div id="popup" class="overlay">
-        <div class="popup">
-            <p class="popup-quote">
-                <strong>Como usar</strong><br><br>
-                Escolha o tipo do arquivo (MBOX para caixas de e-mail exportadas do Gmail ou do Thunderbird,
-                ICS para agendas do Google Agenda ou do Outlook), o formato de saída e envie o arquivo.
-                O resultado é baixado na hora.
-            </p>
-            <a class="popup-close" href="#" aria-label="Fechar">&times;</a>
+        <nav class="filtros" id="filtros" aria-label="Categorias"></nav>
+
+        <div id="catalogo" class="catalogo" aria-live="polite"></div>
+        <p id="vazio" class="vazio" hidden>
+            Nenhuma conversão encontrada para essa busca. Tente só o formato, como <strong>pdf</strong> ou <strong>mp3</strong>.
+        </p>
+
+        <section id="como-funciona" class="como">
+            <h2>Como funciona</h2>
+            <ol>
+                <li>
+                    <span class="passo">1</span>
+                    <h3>Escolha a conversão</h3>
+                    <p>Busque pelo formato ou navegue pelas categorias.</p>
+                </li>
+                <li>
+                    <span class="passo">2</span>
+                    <h3>Solte seus arquivos</h3>
+                    <p>Arraste um ou vários. Algumas conversões têm ajustes, como qualidade ou separador.</p>
+                </li>
+                <li>
+                    <span class="passo">3</span>
+                    <h3>Baixe o resultado</h3>
+                    <p>Quase tudo é convertido no seu navegador. Só e-mails (MBOX) e agendas (ICS) passam pelo nosso servidor.</p>
+                </li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>Galactic Conversor · feito por <a href="https://github.com/offryan" target="_blank" rel="noopener">Ryan G. Santos</a></p>
+    </footer>
+
+    <!-- Painel da conversão escolhida -->
+    <dialog id="painel" class="painel" aria-labelledby="painel-titulo">
+        <form method="dialog">
+            <button class="fechar" aria-label="Fechar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+        </form>
+
+        <div class="painel-cabeca">
+            <div class="painel-icone" id="painel-icone" aria-hidden="true"></div>
+            <div>
+                <p class="painel-categoria" id="painel-categoria"></p>
+                <h2 id="painel-titulo"></h2>
+            </div>
         </div>
-    </div>
+        <p class="painel-descricao" id="painel-descricao"></p>
+        <p class="aviso-servidor" id="aviso-servidor" hidden>
+            Esta conversão envia o arquivo para o servidor do Galactic Conversor. Na primeira vez do dia ele pode levar até 1 minuto para acordar.
+        </p>
 
-    <!-- Scripts -->
-    <script src="script/script.js" defer></script>
+        <label class="soltar" id="soltar">
+            <input type="file" id="arquivos" class="so-leitor">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <strong>Arraste os arquivos aqui</strong>
+            <span>ou clique para escolher</span>
+            <small id="aceita"></small>
+        </label>
+
+        <ul class="lista-arquivos" id="lista-arquivos"></ul>
+        <div class="opcoes" id="opcoes"></div>
+
+        <button type="button" class="botao" id="converter" disabled>Converter</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+
+        <div class="resultados" id="resultados" hidden>
+            <div class="resultados-cabeca">
+                <h3>Pronto</h3>
+                <button type="button" class="botao-secundario" id="baixar-tudo" hidden>Baixar tudo (.zip)</button>
+            </div>
+            <ul id="lista-resultados"></ul>
+        </div>
+    </dialog>
+
+    <script type="module" src="script/app.js"></script>
 </body>
 </html>
