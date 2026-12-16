@@ -1,5 +1,0 @@
-@if $enable-transitions {
-  @keyframes progress-bar-stripes {
-    100% { background-position-x: $progress-height; }
-  }
-}
